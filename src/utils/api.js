@@ -42,7 +42,7 @@ export async function reconstructRecipe(apiKey, systemPrompt, inputText) {
     }
   } catch (err) {
     if (err.name === "AbortError") {
-      throw new Error("The request timed out. Please try again.");
+      throw new Error("The request timed out. Please try again.", { cause: err });
     }
     throw err;
   } finally {
