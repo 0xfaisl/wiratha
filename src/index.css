@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  /* Background colors */
+  --color-bg: #FAF7F2;
+  --color-bg-alt: #F5F0EB;
+  --color-surface: #FFFFFF;
+
+  /* Text colors */
+  --color-text: #1A1A1A;
+  --color-text-secondary: #52524E;
+  --color-text-muted: #78786E;
+
+  /* Terracotta */
+  --color-terracotta: #C2703E;
+  --color-terracotta-light: #E8A87C;
+  --color-terracotta-dark: #9A5A2F;
+
+  /* Clay */
+  --color-clay: #B5652B;
+  --color-clay-deep: #8B4513;
+
+  /* Sand */
+  --color-sand: #D4A76A;
+  --color-sand-light: #E8D5B7;
+
+  /* Sadu */
+  --color-sadu-red: #8B2500;
+  --color-sadu-dark: #3D1C0A;
+
+  /* Heritage greens / gold */
+  --color-sage: #6B8F71;
+  --color-deep-green: #064E3B;
+  --color-gold: #B8860B;
+
+  /* Confidence levels */
+  --color-confirmed: #22C55E;
+  --color-confirmed-bg: #F0FDF4;
+  --color-inferred: #F59E0B;
+  --color-inferred-bg: #FFFBEB;
+  --color-speculative: #EF4444;
+  --color-speculative-bg: #FEF2F2;
+
+  /* Borders */
+  --color-border: #D4C5B2;
+  --color-border-light: #E8E0D4;
+
+  /* Font families */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-arabic: 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+/* Base body styles */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+/* Grain texture overlay */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Cultural SVG pattern classes */
+
+.sadu-border-top {
+  height: 12px;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12'%3E%3Crect width='40' height='12' fill='%233D1C0A'/%3E%3Cline x1='0' y1='0' x2='40' y2='0' stroke='%23D4A76A' stroke-width='1'/%3E%3Cline x1='0' y1='11' x2='40' y2='11' stroke='%23D4A76A' stroke-width='1'/%3E%3Cpolygon points='10,6 15,2 20,6 15,10' fill='%238B2500'/%3E%3Cpolygon points='30,6 35,2 40,6 35,10' fill='%23C2703E'/%3E%3Cpolygon points='-10,6 -5,2 0,6 -5,10' fill='%23C2703E'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 40px 12px;
+}
+
+.sadu-border-bottom {
+  height: 12px;
+  border-radius: 0 0 0.75rem 0.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12'%3E%3Crect width='40' height='12' fill='%233D1C0A'/%3E%3Cline x1='0' y1='0' x2='40' y2='0' stroke='%23D4A76A' stroke-width='1'/%3E%3Cline x1='0' y1='11' x2='40' y2='11' stroke='%23D4A76A' stroke-width='1'/%3E%3Cpolygon points='10,6 15,2 20,6 15,10' fill='%23C2703E'/%3E%3Cpolygon points='30,6 35,2 40,6 35,10' fill='%238B2500'/%3E%3Cpolygon points='-10,6 -5,2 0,6 -5,10' fill='%238B2500'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 40px 12px;
+}
+
+.najdi-divider {
+  height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='20'%3E%3Cpolygon points='0,0 12,20 24,0' fill='%23C2703E' opacity='0.12'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 24px 20px;
+}
+
+.najdi-scallop-top {
+  height: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16'%3E%3Cpolygon points='0,0 16,16 32,0' fill='%23F5EDE4'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 32px 16px;
+}
+
+.sadu-divider {
+  height: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Crect width='16' height='8' fill='%233D1C0A' opacity='0.5'/%3E%3Cpolygon points='4,4 6,2 8,4 6,6' fill='%238B2500'/%3E%3Cpolygon points='8,4 10,2 12,4 10,6' fill='%23C2703E'/%3E%3Cpolygon points='12,4 14,2 16,4 14,6' fill='%23D4A76A'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 16px 8px;
+}
+
+.najdi-watermark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 200px;
+  height: 200px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cpolygon points='160,20 180,60 140,60' fill='%23C2703E' opacity='0.06'/%3E%3Cpolygon points='130,10 155,50 105,50' fill='%23C2703E' opacity='0.04'/%3E%3Cpolygon points='170,70 190,110 150,110' fill='%23C2703E' opacity='0.05'/%3E%3Cpolygon points='100,40 120,80 80,80' fill='%23C2703E' opacity='0.03'/%3E%3Cpolygon points='145,90 165,130 125,130' fill='%23C2703E' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 200px 200px;
+}
+
+.heritage-bg {
+  background: linear-gradient(135deg, #F5EDE4 0%, #EDE3D5 25%, #F0E6D8 50%, #EBE0D0 75%, #F3EBDF 100%);
+}
+
+/* Animation keyframes */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out both;
+}
+
+/* Custom warm shadow */
+.shadow-warm {
+  box-shadow: 0 4px 24px rgba(181, 101, 43, 0.1);
+}
