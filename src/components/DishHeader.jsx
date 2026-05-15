@@ -2,23 +2,31 @@ export default function DishHeader({ result }) {
   const { dish_name, region, summary } = result;
 
   return (
-    <div className="bg-surface border border-border rounded-2xl p-8 shadow-warm relative overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-clay-deep via-terracotta to-sand" />
-      <div className="flex items-baseline gap-4 flex-wrap">
-        <span className="font-arabic text-[34px] font-bold text-text" dir="rtl">
+    <div className="heritage-bg border border-border-warm rounded-2xl overflow-hidden shadow-warm-lg">
+      <div className="sadu-border-top" style={{ borderRadius: 0 }} />
+
+      <div className="p-8 pt-6">
+        <h2 className="font-arabic text-[48px] font-bold text-clay-deep leading-tight" dir="rtl" lang="ar">
           {dish_name.arabic}
-        </span>
-        <span className="font-display text-2xl font-semibold text-text-secondary">
+        </h2>
+        <p className="font-display text-xl font-semibold text-text-secondary mt-1">
           {dish_name.english}
-        </span>
+        </p>
+
+        <div className="flex items-center gap-3 mt-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-sage/[0.12] border border-sage/25 rounded-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-sage" aria-hidden="true" />
+            <span className="font-mono text-xs font-medium text-sage-text">{region.name}</span>
+          </div>
+          {region.name_arabic && (
+            <span className="font-arabic text-sm text-sage-text/70" lang="ar">{region.name_arabic}</span>
+          )}
+        </div>
+
+        <p className="mt-5 text-[15px] text-text-secondary leading-relaxed max-w-[640px]">
+          {summary}
+        </p>
       </div>
-      <div className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-sage/[0.08] border border-sage/20 rounded-full font-mono text-xs font-medium text-sage mt-3">
-        <span className="w-1.5 h-1.5 rounded-full bg-sage" />
-        {region.name}
-      </div>
-      <p className="mt-4 text-[15px] text-text-secondary leading-relaxed">
-        {summary}
-      </p>
     </div>
   );
 }

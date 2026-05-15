@@ -15,6 +15,7 @@ export default function App() {
   const [error, setError] = useState(null);
   const [cachedResult, setCachedResult] = useState(null);
   const [apiKey, setApiKey] = useState(import.meta.env.VITE_ANTHROPIC_API_KEY || "");
+  const [transitioning, setTransitioning] = useState(false);
 
   async function handleReconstruct() {
     setAppState("loading");
@@ -24,7 +25,11 @@ export default function App() {
       if (!data.error) {
         setCachedResult(data);
         setResult(data);
-        setAppState("result");
+        setTransitioning(true);
+        setTimeout(() => {
+          setTransitioning(false);
+          setAppState("result");
+        }, 400);
       }
     } catch (err) {
       setError(err.message);
@@ -42,18 +47,24 @@ export default function App() {
     handleReconstruct();
   }
 
-  function handleShowCached() {
-    setResult(cachedResult || CACHED_RESPONSE);
+  function handleShowDemo() {
+    setResult(CACHED_RESPONSE);
     setAppState("result");
   }
 
+  const isInput = appState === "input";
+
   return (
     <div className="min-h-screen bg-bg relative">
-      <div className="h-1 bg-gradient-to-r from-terracotta-dark via-terracotta to-terracotta-light" />
-      <div className="max-w-4xl mx-auto px-6 pb-12">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-terracotta-dark focus:text-white focus:rounded-lg focus:text-sm">
+        Skip to content
+      </a>
+      <div className="absolute inset-x-0 top-0 h-[500px] bg-gradient-to-b from-bg-warm/40 to-transparent pointer-events-none" />
+      <div className="sadu-header-band relative" />
+      <main id="main-content" className={`max-w-6xl mx-auto px-6 relative ${isInput ? "min-h-[calc(100vh-24px)] flex flex-col justify-center py-8" : "pb-12"}`}>
         <Header />
 
-        {appState === "input" && (
+        {isInput && (
           <InputPanel
             inputText={inputText}
             onInputChange={setInputText}
@@ -63,42 +74,45 @@ export default function App() {
           />
         )}
 
-        {appState === "loading" && (
-          <LoadingPanel inputText={inputText} />
-        )}
-
-        {appState === "result" && result && !result._raw && (
-          <ResultPanel result={result} onTryAnother={handleTryAnother} />
-        )}
-
-        {appState === "result" && result && result._raw && (
-          <div className="max-w-4xl mx-auto mt-8">
-            <div className="bg-surface border border-border rounded-2xl p-8 shadow-warm">
-              <pre className="font-arabic text-[15px] leading-relaxed whitespace-pre-wrap" dir="rtl">
-                {result.text}
-              </pre>
+        <div aria-live="polite">
+          {appState === "loading" && (
+            <div className={transitioning ? "animate-fade-out" : ""}>
+              <LoadingPanel inputText={inputText} onShowDemo={handleShowDemo} />
             </div>
-            <div className="flex justify-center mt-8">
-              <button
-                type="button"
-                onClick={handleTryAnother}
-                className="px-7 py-3 border border-border rounded-xl bg-surface text-text-secondary font-sans text-sm font-medium hover:border-terracotta hover:text-terracotta transition-all duration-200 cursor-pointer"
-              >
-                Try Another
-              </button>
-            </div>
-          </div>
-        )}
+          )}
 
-        {appState === "error" && (
-          <ErrorState
-            message={error}
-            onRetry={handleRetry}
-            onShowCached={handleShowCached}
-            hasCached={cachedResult !== null || true}
-          />
-        )}
-      </div>
+          {appState === "result" && result && !result._raw && (
+            <ResultPanel result={result} onTryAnother={handleTryAnother} />
+          )}
+
+          {appState === "result" && result && result._raw && (
+            <div className="max-w-6xl mx-auto mt-8">
+              <div className="bg-surface border border-border rounded-2xl p-8 shadow-warm">
+                <pre className="font-arabic text-[15px] leading-relaxed whitespace-pre-wrap" dir="rtl" lang="ar">
+                  {result.text}
+                </pre>
+              </div>
+              <div className="flex justify-center mt-8">
+                <button
+                  type="button"
+                  onClick={handleTryAnother}
+                  className="px-7 py-3 border border-border rounded-xl bg-surface text-text-secondary font-sans text-sm font-medium hover:border-terracotta-dark hover:text-terracotta-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/40 focus-visible:ring-offset-2 transition-all duration-200 cursor-pointer"
+                >
+                  Try Another
+                </button>
+              </div>
+            </div>
+          )}
+
+          {appState === "error" && (
+            <ErrorState
+              message={error}
+              onRetry={handleRetry}
+              onShowDemo={handleShowDemo}
+            />
+          )}
+        </div>
+      </main>
     </div>
   );
 }

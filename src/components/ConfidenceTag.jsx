@@ -1,7 +1,7 @@
 const STYLES = {
-  confirmed: "bg-confirmed-bg text-[#16a34a]",
-  inferred: "bg-inferred-bg text-[#d97706]",
-  speculative: "bg-speculative-bg text-[#dc2626]",
+  confirmed: "bg-confirmed-bg text-confirmed-text",
+  inferred: "bg-inferred-bg text-inferred-text",
+  speculative: "bg-speculative-bg text-speculative-text",
 };
 
 export default function ConfidenceTag({ level }) {
