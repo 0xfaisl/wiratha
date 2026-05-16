@@ -241,3 +241,198 @@ body::after {
   0%, 80%, 100% { opacity: 0.2; }
   40% { opacity: 1; }
 }
+
+/* ═══════════════════════════════════════════
+   Museum-grade Sadu patterns
+   ═══════════════════════════════════════════ */
+
+.sadu-top-band {
+  height: 8px;
+  background: repeating-linear-gradient(90deg,
+    var(--color-sadu-dark) 0px, var(--color-sadu-dark) 12px,
+    var(--color-sadu-red) 12px, var(--color-sadu-red) 20px,
+    var(--color-terracotta) 20px, var(--color-terracotta) 28px,
+    var(--color-sand) 28px, var(--color-sand) 32px,
+    var(--color-terracotta) 32px, var(--color-terracotta) 40px,
+    var(--color-sadu-red) 40px, var(--color-sadu-red) 48px,
+    var(--color-sadu-dark) 48px, var(--color-sadu-dark) 60px
+  );
+}
+
+.sadu-accent-strip {
+  height: 4px;
+  background: repeating-linear-gradient(90deg,
+    var(--color-sadu-dark) 0px, var(--color-sadu-dark) 8px,
+    var(--color-sadu-red) 8px, var(--color-sadu-red) 14px,
+    var(--color-terracotta) 14px, var(--color-terracotta) 20px,
+    var(--color-sand) 20px, var(--color-sand) 24px,
+    var(--color-terracotta) 24px, var(--color-terracotta) 30px,
+    var(--color-sadu-red) 30px, var(--color-sadu-red) 36px,
+    var(--color-sadu-dark) 36px, var(--color-sadu-dark) 44px
+  );
+}
+
+.sadu-divider-mini {
+  width: 200px;
+  height: 6px;
+  margin: 0 auto;
+  border-radius: 1px;
+  opacity: 0.6;
+  background: repeating-linear-gradient(90deg,
+    var(--color-sadu-dark) 0px, var(--color-sadu-dark) 6px,
+    var(--color-terracotta) 6px, var(--color-terracotta) 10px,
+    var(--color-sand) 10px, var(--color-sand) 12px,
+    var(--color-terracotta) 12px, var(--color-terracotta) 16px,
+    var(--color-sadu-dark) 16px, var(--color-sadu-dark) 22px
+  );
+}
+
+.sadu-bg-drift {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cpolygon points='80,20 100,40 80,60 60,40' fill='none' stroke='%238B4513' stroke-width='0.75'/%3E%3Cpolygon points='80,60 100,80 80,100 60,80' fill='none' stroke='%238B4513' stroke-width='0.75'/%3E%3Cpolygon points='80,100 100,120 80,140 60,120' fill='none' stroke='%238B4513' stroke-width='0.75'/%3E%3Cline x1='0' y1='40' x2='60' y2='40' stroke='%23C2703E' stroke-width='0.4'/%3E%3Cline x1='100' y1='40' x2='160' y2='40' stroke='%23C2703E' stroke-width='0.4'/%3E%3Cline x1='0' y1='80' x2='60' y2='80' stroke='%23C2703E' stroke-width='0.4'/%3E%3Cline x1='100' y1='80' x2='160' y2='80' stroke='%23C2703E' stroke-width='0.4'/%3E%3Cline x1='0' y1='120' x2='60' y2='120' stroke='%23C2703E' stroke-width='0.4'/%3E%3Cline x1='100' y1='120' x2='160' y2='120' stroke='%23C2703E' stroke-width='0.4'/%3E%3Cpolygon points='20,70 30,60 40,70' fill='%238B2500' opacity='0.3'/%3E%3Cpolygon points='120,70 130,60 140,70' fill='%238B2500' opacity='0.3'/%3E%3Cpolygon points='20,110 30,100 40,110' fill='%238B2500' opacity='0.3'/%3E%3Cpolygon points='120,110 130,100 140,110' fill='%238B2500' opacity='0.3'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  animation: sadu-drift 40s linear infinite;
+}
+
+@keyframes sadu-drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(160px, 160px); }
+}
+
+/* ═══════════════════════════════════════════
+   Phase tracker (loading screen)
+   ═══════════════════════════════════════════ */
+
+.phase-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.phase-dot-active {
+  background: var(--color-terracotta);
+  box-shadow: 0 0 0 4px rgba(194, 112, 62, 0.15);
+}
+
+.phase-dot-done {
+  background: var(--color-confirmed);
+}
+
+.phase-dot-done::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: white;
+}
+
+/* ═══════════════════════════════════════════
+   Sadu weaving progress bar
+   ═══════════════════════════════════════════ */
+
+.weave-track {
+  width: 100%;
+  height: 40px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--color-weave-track);
+  border: 1px solid var(--color-border);
+}
+
+.weave-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  will-change: transform;
+  background: repeating-linear-gradient(90deg,
+    var(--color-sadu-dark) 0px, var(--color-sadu-dark) 8px,
+    var(--color-sadu-red) 8px, var(--color-sadu-red) 14px,
+    var(--color-terracotta) 14px, var(--color-terracotta) 20px,
+    var(--color-sand) 20px, var(--color-sand) 24px,
+    var(--color-terracotta) 24px, var(--color-terracotta) 30px,
+    var(--color-sadu-red) 30px, var(--color-sadu-red) 36px,
+    var(--color-sadu-dark) 36px, var(--color-sadu-dark) 44px
+  );
+}
+
+/* ═══════════════════════════════════════════
+   Extraction items
+   ═══════════════════════════════════════════ */
+
+@keyframes item-appear {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.extraction-item {
+  animation: item-appear 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ═══════════════════════════════════════════
+   Heritage card scallops
+   ═══════════════════════════════════════════ */
+
+.heritage-scallop-top {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  clip-path: polygon(
+    0% 0%, 6.25% 100%, 12.5% 0%, 18.75% 100%, 25% 0%, 31.25% 100%, 37.5% 0%, 43.75% 100%,
+    50% 0%, 56.25% 100%, 62.5% 0%, 68.75% 100%, 75% 0%, 81.25% 100%, 87.5% 0%, 93.75% 100%, 100% 0%
+  );
+  background: var(--color-surface-warm);
+}
+
+.heritage-scallop-bottom {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  clip-path: polygon(
+    0% 100%, 6.25% 0%, 12.5% 100%, 18.75% 0%, 25% 100%, 31.25% 0%, 37.5% 100%, 43.75% 0%,
+    50% 100%, 56.25% 0%, 62.5% 100%, 68.75% 0%, 75% 100%, 81.25% 0%, 87.5% 100%, 93.75% 0%, 100% 100%
+  );
+  background: var(--color-surface-warm);
+}
+
+/* ═══════════════════════════════════════════
+   Confidence band (reveal panel)
+   ═══════════════════════════════════════════ */
+
+.confidence-band {
+  display: flex;
+  align-items: stretch;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  height: 36px;
+}
+
+.conf-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
