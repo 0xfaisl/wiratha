@@ -7,6 +7,8 @@
   --color-bg-warm: #EDE3D5;
   --color-surface: #FFFCF8;
   --color-surface-warm: #F8F2EB;
+  --color-surface-extraction: #FAF5EF;
+  --color-surface-nutrition: #FBF8F4;
 
   /* Text colors */
   --color-text: #1A1A1A;
@@ -22,6 +24,7 @@
   /* Clay */
   --color-clay: #B5652B;
   --color-clay-deep: #8B4513;
+  --color-clay-border: rgba(139, 69, 19, 0.12);
 
   /* Sand */
   --color-sand: #D4A76A;
@@ -30,10 +33,14 @@
   /* Sadu */
   --color-sadu-red: #8B2500;
   --color-sadu-dark: #3D1C0A;
+  --color-sadu-red-subtle: rgba(139, 37, 0, 0.06);
+  --color-sadu-red-border: rgba(139, 37, 0, 0.12);
 
   /* Heritage greens / gold */
   --color-sage: #6B8F71;
   --color-sage-text: #4A6D50;
+  --color-sage-bg: rgba(107, 143, 113, 0.08);
+  --color-sage-border: rgba(107, 143, 113, 0.2);
   --color-deep-green: #064E3B;
   --color-gold: #B8860B;
 
@@ -41,21 +48,28 @@
   --color-confirmed: #22C55E;
   --color-confirmed-bg: #F0FDF4;
   --color-confirmed-text: #15803d;
+  --color-confirmed-border: rgba(34, 197, 94, 0.2);
   --color-inferred: #F59E0B;
   --color-inferred-bg: #FFFBEB;
   --color-inferred-text: #b45309;
+  --color-inferred-border: rgba(245, 158, 11, 0.2);
   --color-speculative: #EF4444;
   --color-speculative-bg: #FEF2F2;
   --color-speculative-text: #b91c1c;
+  --color-speculative-border: rgba(239, 68, 68, 0.2);
 
   /* Borders */
   --color-border: #D4C5B2;
   --color-border-light: #E8E0D4;
   --color-border-warm: #C9B89C;
+  --color-border-subtle: rgba(212, 197, 178, 0.5);
 
   /* Input surfaces */
   --color-surface-input: #FFFAF4;
   --color-surface-input-focus: #FFF8F0;
+
+  /* Weave track */
+  --color-weave-track: #EDE8E0;
 
   /* Font families */
   --font-display: 'Playfair Display', Georgia, serif;
