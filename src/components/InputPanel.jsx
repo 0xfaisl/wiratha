@@ -34,19 +34,33 @@ export default function InputPanel({ inputText, onInputChange, onReconstruct, ap
     const recognition = new SpeechRecognition();
     recognition.lang = "ar";
     recognition.continuous = true;
-    recognition.interimResults = false;
+    recognition.interimResults = true;
 
     transcriptRef.current = inputText;
 
     recognition.onresult = (event) => {
-      const lastResult = event.results[event.results.length - 1];
-      if (lastResult.isFinal) {
-        const newText = lastResult[0].transcript;
-        transcriptRef.current = transcriptRef.current
-          ? transcriptRef.current + " " + newText
-          : newText;
-        onInputChange(transcriptRef.current);
+      let finalTranscript = transcriptRef.current;
+      let interimTranscript = "";
+
+      for (let i = 0; i < event.results.length; i++) {
+        const result = event.results[i];
+        if (result.isFinal) {
+          const newText = result[0].transcript;
+          if (!finalTranscript.includes(newText)) {
+            finalTranscript = finalTranscript
+              ? finalTranscript + " " + newText
+              : newText;
+            transcriptRef.current = finalTranscript;
+          }
+        } else {
+          interimTranscript += result[0].transcript;
+        }
       }
+
+      const display = interimTranscript
+        ? finalTranscript + (finalTranscript ? " " : "") + interimTranscript
+        : finalTranscript;
+      onInputChange(display);
     };
 
     recognition.onerror = (event) => {
