@@ -22,7 +22,10 @@ export default function App() {
     setError(null);
     try {
       const data = await reconstructRecipe(apiKey, SYSTEM_PROMPT, inputText);
-      if (!data.error) {
+      if (data.error) {
+        setError(data.error);
+        setAppState("error");
+      } else {
         setCachedResult(data);
         setResult(data);
         setAppState("reveal");

@@ -26,6 +26,15 @@ export default function DishHeader({ result }) {
         <p className="mt-5 text-[15px] text-text-secondary leading-relaxed max-w-[600px]">
           {summary}
         </p>
+
+        {result.confidence_scores && (
+          <div className="inline-flex items-center gap-2.5 mt-4 px-4 py-2 bg-terracotta/[0.06] border border-terracotta/15 rounded-lg">
+            <span className="font-mono text-[20px] font-semibold text-terracotta-dark">
+              {Math.round((result.confidence_scores.ingredients + result.confidence_scores.technique + result.confidence_scores.spicing + result.confidence_scores.timing + result.confidence_scores.cultural_context) / 5)}%
+            </span>
+            <span className="font-mono text-[10px] tracking-[1px] uppercase text-text-muted">Reconstructed</span>
+          </div>
+        )}
       </div>
     </header>
   );

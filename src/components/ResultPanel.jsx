@@ -1,5 +1,6 @@
 import { useState } from "react";
 import DishHeader from "./DishHeader";
+import ParsedInput from "./ParsedInput";
 import RecipeCard from "./RecipeCard";
 import HeritageCard from "./HeritageCard";
 import ConfidenceChart from "./ConfidenceChart";
@@ -38,6 +39,10 @@ export default function ResultPanel({ result, onTryAnother }) {
 
       <div className="animate-fade-in">
         <DishHeader result={result} />
+      </div>
+
+      <div className="animate-fade-in" style={{ animationDelay: "150ms" }}>
+        <ParsedInput parsedInput={result.parsed_input} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 items-start mt-7">
