@@ -1,10 +1,50 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { EXAMPLES } from "../data/examples";
 
 export default function InputPanel({ inputText, onInputChange, onReconstruct, apiKey, onApiKeyChange }) {
   const isDisabled = inputText.length < 20;
   const [showApiInput, setShowApiInput] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+  const recognitionRef = useRef(null);
   const hasKey = apiKey.length > 0;
+
+  function toggleListening() {
+    if (isListening) {
+      recognitionRef.current?.stop();
+      setIsListening(false);
+      return;
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = "ar-SA";
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
+    recognition.onresult = (event) => {
+      let transcript = "";
+      for (let i = 0; i < event.results.length; i++) {
+        transcript += event.results[i][0].transcript;
+      }
+      onInputChange(transcript);
+    };
+
+    recognition.onerror = () => {
+      setIsListening(false);
+    };
+
+    recognition.onend = () => {
+      setIsListening(false);
+    };
+
+    recognitionRef.current = recognition;
+    recognition.start();
+    setIsListening(true);
+  }
 
   return (
     <div className="max-w-[560px] mx-auto mt-10">
@@ -27,8 +67,30 @@ export default function InputPanel({ inputText, onInputChange, onReconstruct, ap
           onChange={(e) => onInputChange(e.target.value)}
           className="w-full min-h-[130px] p-5 bg-transparent font-arabic text-[17px] leading-[2] text-text border-0 outline-none resize-y placeholder:text-text-muted/40"
         />
-        <div className="text-left px-5 pb-3 font-mono text-[11px] text-text-muted" aria-live="polite">
-          {inputText.length} / 20 min
+        <div className="flex items-center justify-between px-5 pb-3">
+          <span className="font-mono text-[11px] text-text-muted" aria-live="polite">
+            {inputText.length} / 20 min
+          </span>
+          {(window.SpeechRecognition || window.webkitSpeechRecognition) && (
+            <button
+              type="button"
+              onClick={toggleListening}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono min-h-[36px] transition-[background-color,color] duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/40 ${
+                isListening
+                  ? "bg-speculative/10 text-speculative-text border border-speculative/20"
+                  : "text-text-muted hover:text-terracotta-dark hover:bg-terracotta/[0.05]"
+              }`}
+              aria-label={isListening ? "Stop recording" : "Start voice input in Arabic"}
+            >
+              <svg viewBox="0 0 16 16" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <rect x="5.5" y="1" width="5" height="9" rx="2.5" />
+                <path d="M3 7.5a5 5 0 0 0 10 0" />
+                <line x1="8" y1="12.5" x2="8" y2="15" />
+                <line x1="5.5" y1="15" x2="10.5" y2="15" />
+              </svg>
+              {isListening ? "Recording..." : "Speak"}
+            </button>
+          )}
         </div>
       </div>
 
@@ -62,6 +124,12 @@ export default function InputPanel({ inputText, onInputChange, onReconstruct, ap
       {isDisabled && (
         <p id="input-hint" className="text-[11px] text-text-muted mt-2 text-center">
           Enter at least 20 characters to begin
+        </p>
+      )}
+
+      {!isDisabled && inputText.length > 20 && !(/الأحساء|حجاز|عسير|نجد|جدة|مكة|الرياض|جازان/.test(inputText)) && (
+        <p className="text-[11px] text-inferred-text mt-2 text-center animate-fade-in">
+          Tip: mentioning the region or city helps accuracy
         </p>
       )}
 
