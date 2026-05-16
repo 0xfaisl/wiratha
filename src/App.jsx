@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import InputPanel from "./components/InputPanel";
 import LoadingPanel from "./components/LoadingPanel";
 import ResultPanel from "./components/ResultPanel";
+import RevealPanel from "./components/RevealPanel";
 import ErrorState from "./components/ErrorState";
 import { SYSTEM_PROMPT } from "./data/systemPrompt";
 import { CACHED_RESPONSE } from "./data/cachedResponse";
@@ -15,7 +16,6 @@ export default function App() {
   const [error, setError] = useState(null);
   const [cachedResult, setCachedResult] = useState(null);
   const [apiKey, setApiKey] = useState(import.meta.env.VITE_ANTHROPIC_API_KEY || "");
-  const [transitioning, setTransitioning] = useState(false);
 
   async function handleReconstruct() {
     setAppState("loading");
@@ -25,11 +25,7 @@ export default function App() {
       if (!data.error) {
         setCachedResult(data);
         setResult(data);
-        setTransitioning(true);
-        setTimeout(() => {
-          setTransitioning(false);
-          setAppState("result");
-        }, 400);
+        setAppState("reveal");
       }
     } catch (err) {
       setError(err.message);
@@ -41,6 +37,10 @@ export default function App() {
     setAppState("input");
     setInputText("");
     setResult(null);
+  }
+
+  function handleRevealComplete() {
+    setAppState("result");
   }
 
   function handleRetry() {
@@ -88,9 +88,11 @@ export default function App() {
 
         <div aria-live="polite">
           {appState === "loading" && (
-            <div className={transitioning ? "animate-fade-out" : ""}>
-              <LoadingPanel inputText={inputText} onShowDemo={handleShowDemo} />
-            </div>
+            <LoadingPanel inputText={inputText} onShowDemo={handleShowDemo} />
+          )}
+
+          {appState === "reveal" && result && !result._raw && (
+            <RevealPanel result={result} onComplete={handleRevealComplete} />
           )}
 
           {appState === "result" && result && !result._raw && (
