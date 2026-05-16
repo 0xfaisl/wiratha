@@ -1,14 +1,24 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { EXAMPLES } from "../data/examples";
 
 export default function InputPanel({ inputText, onInputChange, onReconstruct, apiKey, onApiKeyChange }) {
   const isDisabled = inputText.length < 20;
   const [showApiInput, setShowApiInput] = useState(false);
   const [isListening, setIsListening] = useState(false);
+  const [speechSupported, setSpeechSupported] = useState(false);
+  const [speechError, setSpeechError] = useState(null);
   const recognitionRef = useRef(null);
+  const transcriptRef = useRef("");
   const hasKey = apiKey.length > 0;
 
+  useEffect(() => {
+    const supported = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+    setSpeechSupported(supported);
+  }, []);
+
   function toggleListening() {
+    setSpeechError(null);
+
     if (isListening) {
       recognitionRef.current?.stop();
       setIsListening(false);
@@ -17,33 +27,51 @@ export default function InputPanel({ inputText, onInputChange, onReconstruct, ap
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
+      setSpeechError("Speech recognition not supported in this browser");
       return;
     }
 
     const recognition = new SpeechRecognition();
-    recognition.lang = "ar-SA";
+    recognition.lang = "ar";
     recognition.continuous = true;
-    recognition.interimResults = true;
+    recognition.interimResults = false;
+
+    transcriptRef.current = inputText;
 
     recognition.onresult = (event) => {
-      let transcript = "";
-      for (let i = 0; i < event.results.length; i++) {
-        transcript += event.results[i][0].transcript;
+      const lastResult = event.results[event.results.length - 1];
+      if (lastResult.isFinal) {
+        const newText = lastResult[0].transcript;
+        transcriptRef.current = transcriptRef.current
+          ? transcriptRef.current + " " + newText
+          : newText;
+        onInputChange(transcriptRef.current);
       }
-      onInputChange(transcript);
     };
 
-    recognition.onerror = () => {
+    recognition.onerror = (event) => {
       setIsListening(false);
+      if (event.error === "not-allowed") {
+        setSpeechError("Microphone access denied. Allow microphone in browser settings.");
+      } else if (event.error === "no-speech") {
+        setSpeechError("No speech detected. Try again.");
+      } else {
+        setSpeechError("Speech error: " + event.error);
+      }
     };
 
     recognition.onend = () => {
       setIsListening(false);
     };
 
-    recognitionRef.current = recognition;
-    recognition.start();
-    setIsListening(true);
+    try {
+      recognitionRef.current = recognition;
+      recognition.start();
+      setIsListening(true);
+    } catch (err) {
+      setSpeechError("Could not start speech recognition");
+      setIsListening(false);
+    }
   }
 
   return (
@@ -71,13 +99,13 @@ export default function InputPanel({ inputText, onInputChange, onReconstruct, ap
           <span className="font-mono text-[11px] text-text-muted" aria-live="polite">
             {inputText.length} / 20 min
           </span>
-          {(window.SpeechRecognition || window.webkitSpeechRecognition) && (
+          {speechSupported && (
             <button
               type="button"
               onClick={toggleListening}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono min-h-[36px] transition-[background-color,color] duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/40 ${
                 isListening
-                  ? "bg-speculative/10 text-speculative-text border border-speculative/20"
+                  ? "bg-speculative/10 text-speculative-text border border-speculative/20 animate-pulse"
                   : "text-text-muted hover:text-terracotta-dark hover:bg-terracotta/[0.05]"
               }`}
               aria-label={isListening ? "Stop recording" : "Start voice input in Arabic"}
@@ -92,6 +120,9 @@ export default function InputPanel({ inputText, onInputChange, onReconstruct, ap
             </button>
           )}
         </div>
+        {speechError && (
+          <p className="text-[11px] text-speculative-text mt-1 px-5 pb-2">{speechError}</p>
+        )}
       </div>
 
       <div className="flex gap-2 justify-center flex-wrap mt-4 mb-5" role="group" aria-label="Example recipe descriptions">
