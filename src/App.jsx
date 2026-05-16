@@ -59,9 +59,11 @@ export default function App() {
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-terracotta-dark focus:text-white focus:rounded-lg focus:text-sm">
         Skip to content
       </a>
-      <div className="absolute inset-x-0 top-0 h-[500px] bg-gradient-to-b from-bg-warm/40 to-transparent pointer-events-none" />
-      <div className="sadu-header-band relative" />
-      <main id="main-content" className={`max-w-6xl mx-auto px-6 relative ${isInput ? "min-h-[calc(100vh-24px)] flex flex-col justify-center py-8" : "pb-12"}`}>
+
+      {isInput && <div className="sadu-bg-drift" />}
+      <div className="sadu-top-band relative" />
+
+      <main id="main-content" className={`max-w-6xl mx-auto px-6 relative ${isInput ? "min-h-[calc(100vh-8px)] flex flex-col justify-center py-8" : "pb-12"}`}>
         <Header />
 
         {isInput && (
@@ -72,6 +74,16 @@ export default function App() {
             apiKey={apiKey}
             onApiKeyChange={setApiKey}
           />
+        )}
+
+        {isInput && (
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-[6px] opacity-25" aria-hidden="true">
+            <svg viewBox="0 0 12 8" className="w-3 h-2 text-terracotta"><polygon points="6,0 12,8 0,8" fill="currentColor"/></svg>
+            <svg viewBox="0 0 12 8" className="w-3 h-2 text-sand"><polygon points="6,8 12,0 0,0" fill="currentColor"/></svg>
+            <svg viewBox="0 0 12 8" className="w-3 h-2 text-terracotta"><polygon points="6,0 12,8 0,8" fill="currentColor"/></svg>
+            <svg viewBox="0 0 12 8" className="w-3 h-2 text-sand"><polygon points="6,8 12,0 0,0" fill="currentColor"/></svg>
+            <svg viewBox="0 0 12 8" className="w-3 h-2 text-terracotta"><polygon points="6,0 12,8 0,8" fill="currentColor"/></svg>
+          </div>
         )}
 
         <div aria-live="polite">
