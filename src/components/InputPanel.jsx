@@ -55,6 +55,8 @@ export default function InputPanel({ inputText, onInputChange, onReconstruct, ap
         setSpeechError("Microphone access denied. Allow microphone in browser settings.");
       } else if (event.error === "no-speech") {
         setSpeechError("No speech detected. Try again.");
+      } else if (event.error === "network") {
+        setSpeechError("Network error. For best Arabic voice input, use Safari (on-device recognition).");
       } else {
         setSpeechError("Speech error: " + event.error);
       }
