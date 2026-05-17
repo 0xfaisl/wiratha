@@ -1,3 +1,5 @@
+import Tooltip from "./Tooltip";
+
 export default function ParsedInput({ parsedInput }) {
   if (!parsedInput) return null;
 
@@ -21,10 +23,10 @@ export default function ParsedInput({ parsedInput }) {
             </div>
             <ul className="space-y-1.5">
               {confirmed_elements.map((el, i) => (
-                <li key={i} className="text-[13px] text-text-secondary leading-relaxed">
+                <li key={i} className="text-[13px] leading-relaxed">
                   <span className="font-medium text-text">{el.element}</span>
                   {el.original_text && (
-                    <span className="block font-arabic text-[12px] text-text-muted mt-0.5" lang="ar" dir="rtl">
+                    <span className="font-arabic text-[12px] text-text-muted ml-1.5" lang="ar" dir="rtl">
                       "{el.original_text}"
                     </span>
                   )}
@@ -44,11 +46,10 @@ export default function ParsedInput({ parsedInput }) {
             </div>
             <ul className="space-y-1.5">
               {inferred_elements.map((el, i) => (
-                <li key={i} className="text-[13px] text-text-secondary leading-relaxed">
-                  <span className="font-medium text-text">{el.element}</span>
-                  {el.reasoning && (
-                    <span className="block text-[12px] text-text-muted mt-0.5">{el.reasoning}</span>
-                  )}
+                <li key={i} className="text-[13px] leading-relaxed">
+                  <Tooltip text={el.reasoning}>
+                    <span className="font-medium text-text border-b border-dashed border-text-muted/30 cursor-help">{el.element}</span>
+                  </Tooltip>
                 </li>
               ))}
             </ul>
@@ -65,11 +66,10 @@ export default function ParsedInput({ parsedInput }) {
             </div>
             <ul className="space-y-1.5">
               {speculative_elements.map((el, i) => (
-                <li key={i} className="text-[13px] text-text-secondary leading-relaxed">
-                  <span className="font-medium text-text">{el.element}</span>
-                  {el.reasoning && (
-                    <span className="block text-[12px] text-text-muted mt-0.5">{el.reasoning}</span>
-                  )}
+                <li key={i} className="text-[13px] leading-relaxed">
+                  <Tooltip text={el.reasoning}>
+                    <span className="font-medium text-text border-b border-dashed border-text-muted/30 cursor-help">{el.element}</span>
+                  </Tooltip>
                 </li>
               ))}
             </ul>

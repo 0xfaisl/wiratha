@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { extractKeywords } from "../data/keywords";
 
 const PHASES = [
@@ -9,14 +9,14 @@ const PHASES = [
   { key: "heritage", label: "Heritage", en: "Generating heritage card...", ar: "إنشاء بطاقة التراث..." },
 ];
 
-const PHASE_TIMES = [0.5, 2.0, 4.0, 6.0, 8.0];
+const PHASE_TIMES = [0.5, 2.0, 5.0, 8.0, 12.0];
 
 export default function LoadingPanel({ inputText, onShowDemo }) {
   const [activePhase, setActivePhase] = useState(-1);
   const [showFallback, setShowFallback] = useState(false);
   const [visibleItems, setVisibleItems] = useState(0);
 
-  const keywords = extractKeywords(inputText);
+  const keywords = useMemo(() => extractKeywords(inputText), [inputText]);
   const weaveProgress = Math.min((activePhase + 1) / PHASES.length, 1);
 
   useEffect(() => {
@@ -26,17 +26,18 @@ export default function LoadingPanel({ inputText, onShowDemo }) {
     return () => timers.forEach(clearTimeout);
   }, []);
 
+  const shouldShowKeywords = activePhase >= 1;
   useEffect(() => {
-    if (activePhase < 1) return;
+    if (!shouldShowKeywords) return;
     const startDelay = 500;
     const timers = keywords.map((_, i) =>
       setTimeout(() => setVisibleItems(i + 1), startDelay + i * 300)
     );
     return () => timers.forEach(clearTimeout);
-  }, [activePhase >= 1]);
+  }, [shouldShowKeywords, keywords]);
 
   useEffect(() => {
-    const timeout = setTimeout(() => setShowFallback(true), 18000);
+    const timeout = setTimeout(() => setShowFallback(true), 20000);
     return () => clearTimeout(timeout);
   }, []);
 

@@ -41,20 +41,20 @@ export default function ResultPanel({ result, onTryAnother }) {
         <DishHeader result={result} />
       </div>
 
-      <div className="animate-fade-in" style={{ animationDelay: "150ms" }}>
+      <div className="animate-fade-in" style={{ animationDelay: "80ms" }}>
         <ParsedInput parsedInput={result.parsed_input} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 items-start mt-7">
-        <div className="animate-fade-in" style={{ animationDelay: "200ms" }}>
+        <div className="animate-fade-in" style={{ animationDelay: "120ms" }}>
           <RecipeCard result={result} />
         </div>
-        <div className="animate-fade-in" style={{ animationDelay: "300ms" }}>
+        <div className="animate-fade-in" style={{ animationDelay: "160ms" }}>
           <HeritageCard result={result} />
         </div>
       </div>
 
-      <div className="animate-fade-in mt-7" style={{ animationDelay: "400ms" }}>
+      <div className="animate-fade-in mt-7" style={{ animationDelay: "200ms" }}>
         <ConfidenceChart result={result} />
       </div>
 

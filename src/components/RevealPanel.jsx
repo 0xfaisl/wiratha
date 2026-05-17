@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 export default function RevealPanel({ result, onComplete }) {
   useEffect(() => {
-    const timer = setTimeout(onComplete, 1500);
+    const timer = setTimeout(onComplete, 800);
     return () => clearTimeout(timer);
   }, [onComplete]);
 

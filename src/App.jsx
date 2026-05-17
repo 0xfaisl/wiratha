@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Header from "./components/Header";
 import InputPanel from "./components/InputPanel";
 import LoadingPanel from "./components/LoadingPanel";
@@ -6,7 +6,7 @@ import ResultPanel from "./components/ResultPanel";
 import RevealPanel from "./components/RevealPanel";
 import ErrorState from "./components/ErrorState";
 import { SYSTEM_PROMPT } from "./data/systemPrompt";
-import { CACHED_RESPONSE } from "./data/cachedResponse";
+import { findCachedResponse } from "./data/cachedResponses";
 import { reconstructRecipe } from "./utils/api";
 
 export default function App() {
@@ -14,29 +14,32 @@ export default function App() {
   const [inputText, setInputText] = useState("");
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
-  const [cachedResult, setCachedResult] = useState(null);
   const [apiKey, setApiKey] = useState(import.meta.env.VITE_ANTHROPIC_API_KEY || "");
+  const demoShownRef = useRef(false);
 
   async function handleReconstruct() {
     setAppState("loading");
     setError(null);
+    demoShownRef.current = false;
     try {
       const data = await reconstructRecipe(apiKey, SYSTEM_PROMPT, inputText);
+      if (demoShownRef.current) return;
       if (data.error) {
         setError(data.error);
         setAppState("error");
       } else {
-        setCachedResult(data);
         setResult(data);
-        setAppState("reveal");
+        setAppState(data._raw ? "result" : "reveal");
       }
     } catch (err) {
+      if (demoShownRef.current) return;
       setError(err.message);
       setAppState("error");
     }
   }
 
   function handleTryAnother() {
+    demoShownRef.current = false;
     setAppState("input");
     setInputText("");
     setResult(null);
@@ -51,11 +54,22 @@ export default function App() {
   }
 
   function handleShowDemo() {
-    setResult(CACHED_RESPONSE);
-    setAppState("result");
+    demoShownRef.current = true;
+    setResult(findCachedResponse(inputText));
+    setAppState("reveal");
+  }
+
+  function handleDemoReconstruct() {
+    setAppState("loading");
+    setError(null);
+    setTimeout(() => {
+      setResult(findCachedResponse(inputText));
+      setAppState("reveal");
+    }, 14000);
   }
 
   const isInput = appState === "input";
+  const hasKey = apiKey.length > 0;
 
   return (
     <div className="min-h-screen bg-bg relative">
@@ -73,7 +87,7 @@ export default function App() {
           <InputPanel
             inputText={inputText}
             onInputChange={setInputText}
-            onReconstruct={handleReconstruct}
+            onReconstruct={hasKey ? handleReconstruct : handleDemoReconstruct}
             apiKey={apiKey}
             onApiKeyChange={setApiKey}
           />

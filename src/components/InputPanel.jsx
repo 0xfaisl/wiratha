@@ -1,20 +1,16 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { EXAMPLES } from "../data/examples";
+
+const speechSupported = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 
 export default function InputPanel({ inputText, onInputChange, onReconstruct, apiKey, onApiKeyChange }) {
   const isDisabled = inputText.length < 20;
   const [showApiInput, setShowApiInput] = useState(false);
   const [isListening, setIsListening] = useState(false);
-  const [speechSupported, setSpeechSupported] = useState(false);
   const [speechError, setSpeechError] = useState(null);
   const recognitionRef = useRef(null);
   const transcriptRef = useRef("");
   const hasKey = apiKey.length > 0;
-
-  useEffect(() => {
-    const supported = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
-    setSpeechSupported(supported);
-  }, []);
 
   function toggleListening() {
     setSpeechError(null);
@@ -84,7 +80,7 @@ export default function InputPanel({ inputText, onInputChange, onReconstruct, ap
       recognitionRef.current = recognition;
       recognition.start();
       setIsListening(true);
-    } catch (err) {
+    } catch {
       setSpeechError("Could not start speech recognition");
       setIsListening(false);
     }
@@ -189,6 +185,8 @@ export default function InputPanel({ inputText, onInputChange, onReconstruct, ap
             placeholder="sk-ant-..."
             value={apiKey}
             onChange={(e) => onApiKeyChange(e.target.value)}
+            autoComplete="off"
+            spellCheck="false"
             className="flex-1 px-3 py-2 bg-surface border border-border rounded-lg font-mono text-xs text-text outline-none focus:border-terracotta transition-colors"
           />
           <button type="button" onClick={() => setShowApiInput(false)} className="text-xs text-text-muted hover:text-terracotta cursor-pointer">Done</button>
